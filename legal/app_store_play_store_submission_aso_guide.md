@@ -9,7 +9,7 @@ Full ASO name: Gokce Kids: Learning Games
 Bundle/package ID: `com.gokcekids.learninggames`  
 Privacy Policy URL: `https://cihancakir58.github.io/gokcekids/privacy-policy.html`
 
-Important: Store privacy answers must match the final uploaded build. If you add ads, analytics, Firebase, Supabase, accounts, purchases, push notifications, external links, crash reporting, or online content, update these answers before uploading.
+Important: Store privacy answers must match the final uploaded build. If you add ads, analytics, active Firebase SDK packages, Supabase, accounts, purchases, push notifications, external links, crash reporting, or online content, update these answers before uploading.
 
 ## Current App Assessment
 
@@ -32,8 +32,44 @@ Current technical caveat:
 
 - Android manifest currently includes `android.permission.INTERNET`.
 - The app uses `google_fonts` in a few screens.
+- Firebase configuration files are present:
+  - `android/app/google-services.json`
+  - `ios/Runner/GoogleService-Info.plist`
 
 For the cleanest App Store and Google Play privacy declaration, remove unnecessary network access and bundle all fonts locally before the final release build.
+
+## Firebase Status
+
+Firebase configuration files are present in the project, but the current code review shows **Firebase SDK is not active yet**.
+
+Currently not found:
+
+- `firebase_core` in `pubspec.yaml`
+- `firebase_analytics` in `pubspec.yaml`
+- `firebase_auth` in `pubspec.yaml`
+- `cloud_firestore` in `pubspec.yaml`
+- `firebase_storage` in `pubspec.yaml`
+- `firebase_crashlytics` in `pubspec.yaml`
+- `firebase_messaging` in `pubspec.yaml`
+- Android `com.google.gms.google-services` Gradle plugin
+- Dart `Firebase.initializeApp()`
+- Firebase imports in `lib/`
+
+Store declaration impact for the current state:
+
+- Firebase Analytics: No
+- Firebase Crashlytics: No
+- Firebase Auth: No
+- Firestore: No
+- Firebase Storage runtime usage: No
+- Firebase Cloud Messaging / push notifications: No
+- Data collected through Firebase: No, based on the current code state
+
+Important distinction:
+
+- Having `google-services.json` and `GoogleService-Info.plist` means the app has Firebase project configuration files.
+- It does **not** by itself mean Firebase SDK is running, collecting analytics, authenticating users, sending crash reports, or uploading data.
+- If any Firebase package/plugin is added later, reassess App Store privacy labels and Google Play Data Safety before uploading the final build.
 
 ## Recommended Final Build Permissions
 
@@ -155,6 +191,12 @@ Question: Does this app use third-party analytics?
 Question: Does this app use crash reporting?
 
 - No, if you have not added a crash reporting SDK.
+
+Question: Does this app use Firebase?
+
+- Firebase config files are present, but Firebase SDK usage is not active in the current app code.
+- For App Store privacy purposes, answer based on active data collection, not just config file presence.
+- If `firebase_analytics`, `firebase_crashlytics`, `firebase_auth`, `cloud_firestore`, `firebase_storage`, or `firebase_messaging` is added, update this section before submission.
 
 Data types:
 
@@ -278,6 +320,12 @@ Data deletion:
 - No account is created.
 - No server-side user data is stored.
 - Users can clear local app data by deleting the app or clearing app storage.
+
+Firebase note:
+
+- Current project has Firebase config files, but no active Firebase Flutter SDK usage was found.
+- Keep Google Play Data Safety as "No data collected/shared" only if the final binary still does not transmit data to Firebase or any other service.
+- If Firebase Analytics, Crashlytics, Auth, Firestore, Storage, or Messaging is activated, update Data Safety according to the exact Firebase product and data types used.
 
 ### Content Rating
 
@@ -482,7 +530,8 @@ Complete this before uploading builds:
 - Confirm no ads SDK exists.
 - Confirm no analytics SDK exists.
 - Confirm no crash reporting SDK exists unless disclosed.
-- Confirm no Firebase/Supabase/network backend exists unless disclosed.
+- Confirm Firebase config files exist only as configuration and no Firebase SDK is active, or disclose the exact Firebase products/data types used.
+- Confirm no Supabase/network backend exists unless disclosed.
 - Confirm no external links are accessible to children without a parent gate.
 - Confirm App Store privacy answers say "No data collected" only if final binary truly does not transmit user data.
 - Confirm Google Play Data Safety says "No data collected/shared" only if final binary truly does not transmit user data.
